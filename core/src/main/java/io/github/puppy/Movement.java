@@ -2,6 +2,7 @@ package io.github.puppy;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.math.Vector3;
 
 public class Movement {
     private float XVal = 0, YVal = 0, ZVal = 0;
@@ -10,6 +11,7 @@ public class Movement {
     private static float moveSpeed = 6f / 60f;
     private static float groundHeight = 0f;
     private static float gravity = -9.8f;
+
 
     public void move(Box box) {
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
