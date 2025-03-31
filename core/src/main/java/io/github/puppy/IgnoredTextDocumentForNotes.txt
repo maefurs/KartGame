@@ -36,3 +36,30 @@
                 }
             }
         }
+
+
+
+
+VELOCITY PLAN VELOCI|TY PLABTNSJDBAIDSGF
+
+        /*
+
+        float XGravity YGravity
+        float X Y XVelocity YVelocity
+
+        update() {
+            XVelocity += XGravity
+            YVelocity += YGravity
+
+            translate boxinstance by x = XVelocity
+            translate boxinstance by y = YVelocity
+        }
+
+        jump() {
+            YVelocity += 1
+        }
+
+         */
+
+
+
