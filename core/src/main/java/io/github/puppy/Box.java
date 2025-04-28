@@ -44,6 +44,6 @@ public class Box {
         boxInstance.transform.rotate(axis, degrees);
     }
     public void setRotation(Vector3 axis, float degrees) {
-        boxInstance.transform.setToRotation(axis, degrees);
+        boxInstance.transform.setToRotation(axis, degrees); //rotate
     }
 }
