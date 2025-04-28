@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 
 public class Box {
@@ -41,5 +42,8 @@ public class Box {
 
     public void rotate(Vector3 axis, float degrees) {
         boxInstance.transform.rotate(axis, degrees);
+    }
+    public void setRotation(Vector3 axis, float degrees) {
+        boxInstance.transform.setToRotation(axis, degrees);
     }
 }
