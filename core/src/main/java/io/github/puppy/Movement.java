@@ -5,12 +5,13 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Vector3;
 
 public class Movement {
-    private float XVal = 0, YVal = 0, ZVal = 0, rotation = 0;
+    private float XVal = 0, YVal = 0, ZVal = 0;
     private float jumpVelocity = 0f;
     private boolean isJumping = false;
     private static float moveSpeed = 6f / 60f;
     private static float groundHeight = 0f;
     private static float gravity = -9.8f;
+    private float rotation = 0.0f;
 
     private boolean goingToSit = false; // experimental, delete later
     private boolean isSitting = false;
@@ -20,22 +21,24 @@ public class Movement {
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
             isSitting = false;
             box.translate(moveSpeed, 0, 0);
-            XVal += moveSpeed;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
             isSitting = false;
             box.translate(-moveSpeed, 0, 0);
-            XVal -= moveSpeed;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
             isSitting = false;
-            box.translate(0, 0, -moveSpeed);
-            ZVal -= moveSpeed;
+            box.rotate(Vector3.Y, 2);
+            rotation -= 2;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
             isSitting = false;
-            box.translate(0, 0, moveSpeed);
-            ZVal += moveSpeed;
+            box.rotate(Vector3.Y, -2);
+            rotation += 2;
+        }
+
+        if (rotation > 360 || rotation < -360) {
+            rotation = 0;
         }
 
         // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
