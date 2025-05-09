@@ -50,14 +50,14 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
-        Gdx.graphics.setTitle("Rotation: " + movement.getRotation() + " YSpeed: " + movement.getJumpVelocity() + " XYZ: " + box.getPosition());
+        Gdx.graphics.setTitle("Rotation: " + movement.getRotation() + " YSpeed: " + movement.getJumpVelocity() + " Vel: " + movement.getVelocity() + " XYZ: " + box.getPosition());
 
         movement.move(box);
 
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         Gdx.gl.glClearColor(1, 1, 1, 1);
         Gdx.gl.glClear(Gdx.gl20.GL_COLOR_BUFFER_BIT | Gdx.gl20.GL_DEPTH_BUFFER_BIT);
-        
+
         camera.update();
 
         modelBatch.begin(camera);

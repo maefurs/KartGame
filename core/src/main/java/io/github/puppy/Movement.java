@@ -13,26 +13,35 @@ public class Movement {
     private static float gravity = -9.8f;
     private float rotation = 0.0f;
 
-    private boolean goingToSit = false; // experimental, delete later
-    private boolean isSitting = false;
+    private static float fwdAccel = 0.5f;
+    private float Velocity = 0.0f;
+    private boolean fwdAccelerating = false;
+    private boolean revAccelerating = false;
+
 
 
     public void move(Box box) {
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
-            isSitting = false;
-            box.translate(moveSpeed, 0, 0);
+            fwdAccelerating = true;
+            if (Velocity < 0.3f) {
+                Velocity += Gdx.graphics.getDeltaTime() * fwdAccel;
+            }
+        } else {
+            fwdAccelerating = false;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-            isSitting = false;
-            box.translate(-moveSpeed, 0, 0);
+            revAccelerating = true;
+            if (Velocity > -0.3f) {
+                Velocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
+            }
+        } else {
+            revAccelerating = false;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            isSitting = false;
             box.rotate(Vector3.Y, 2);
             rotation -= 2;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            isSitting = false;
             box.rotate(Vector3.Y, -2);
             rotation += 2;
         }
@@ -41,9 +50,25 @@ public class Movement {
             rotation = 0;
         }
 
+        //acceleration test
+        box.translate(Velocity,0,0);
+        if (!fwdAccelerating && !revAccelerating) {
+            if (Velocity > 0) {
+                Velocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
+                if (Velocity - Gdx.graphics.getDeltaTime() * fwdAccel < 0) {
+                    Velocity = 0;
+                }
+            }
+            if (Velocity < 0) {
+                Velocity += Gdx.graphics.getDeltaTime() * fwdAccel;
+                if (Velocity + Gdx.graphics.getDeltaTime() * fwdAccel > 0) {
+                    Velocity = 0;
+                }
+            }
+        }
+
         // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && !isJumping) {
-            isSitting = false;
             isJumping = true;
             jumpVelocity = 5f;
         }
@@ -60,50 +85,6 @@ public class Movement {
             isJumping = false;
             box.translate(0, YVal*-1, 0);
             YVal = 0;
-        }
-
-
-        //below is some experimental code to try and get the "dog" (currently a box" to walk over to the camera and "sit" (output some shit on the console to let me know that it worked)
-        if (Gdx.input.isKeyJustPressed(Input.Keys.G)) {
-             goingToSit = true;
-        }
-        if (goingToSit) {
-            if (ZVal > 0) {
-                box.translate(0, 0, -moveSpeed);
-                ZVal -= moveSpeed;
-                if (ZVal - moveSpeed < 0) {
-                    box.translate(0, 0, -ZVal);
-                    ZVal = 0;
-                }
-            }
-            if (XVal > 0) {
-                box.translate(-moveSpeed, 0, 0);
-                XVal -= moveSpeed;
-                if (XVal - moveSpeed < 0) {
-                    box.translate(-XVal, 0, 0);
-                    XVal = 0;
-                }
-            }
-            if (ZVal < 0) {
-                box.translate(0, 0, moveSpeed);
-                ZVal += moveSpeed;
-                if (ZVal + moveSpeed > 0) {
-                    box.translate(0, 0, ZVal);
-                    ZVal = 0;
-                }
-            }
-            if (XVal < 0) {
-                box.translate(moveSpeed, 0, 0);
-                XVal += moveSpeed;
-                if (XVal + moveSpeed > 0) {
-                    box.translate(XVal, 0, 0);
-                    XVal = 0;
-                }
-            }
-            if (XVal == 0 && ZVal == 0) {
-                isSitting = true;
-                goingToSit = false;
-            }
         }
     }
 
@@ -127,5 +108,9 @@ public class Movement {
 
     public float getJumpVelocity() {
         return jumpVelocity;
+    }
+
+    public float getVelocity() {
+        return Velocity;
     }
 }
