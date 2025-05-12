@@ -6,15 +6,15 @@ import com.badlogic.gdx.math.Vector3;
 
 public class Movement {
     private float jumpVelocity = 0f;
-    private float jumpHeight = 2.5f;
+    private float jumpHeight = 2f;
     private boolean isJumping = false;
     private static float groundHeight = 0f;
     private static float gravity = -9.8f;
     private float rotation = 0.0f;
 
-    private static float fwdAccel = 0.5f;
+    private static float fwdAccel = 0.4f;
     private static float maxDriveVel = 1.0f;
-    private static float rotSpeed = 6.0f;
+    private static float rotSpeed = 8.0f; //speed rotation decelerates
     private float rotAccel = 6.0f; //testing again
     private float rotVelocity = 0.0f; //testing again
     private float moveVelocity = 0.0f;
@@ -24,6 +24,9 @@ public class Movement {
     private boolean isDrifting = false;
     private boolean rotLeft = false;
     private boolean rotRight = false;
+
+    private float maxDriftSpeed = 8f;
+    private Vector3 driftVelocity = new Vector3(); // stores drift movement
 
 
 
@@ -68,11 +71,28 @@ public class Movement {
         if (rotation > 360 || rotation < -360) {
             rotation = 0;
         }
+
         if (isDrifting) {
-            rotAccel = 2.0f;
+            float radians = (float)Math.toRadians(rotation + 90f);
+            Vector3 desiredDriftDir = new Vector3((float)Math.sin(radians), 0, (float)Math.cos(radians));
+
+            float driftAcceleration = 20f; // how fast it builds up
+            driftVelocity.mulAdd(desiredDriftDir, driftAcceleration * Gdx.graphics.getDeltaTime());
+
+            if (driftVelocity.len() > maxDriftSpeed) {
+                driftVelocity.nor().scl(maxDriftSpeed);
+            }
         } else {
-            rotAccel = 6.0f;
+
+            float driftDecay = 5f; // higher = faster stop
+            driftVelocity.scl(1f - driftDecay * Gdx.graphics.getDeltaTime());
+
+            if (driftVelocity.len2() < 0.01f) {
+                driftVelocity.setZero();
+            }
         }
+
+        box.translate(driftVelocity.x * Gdx.graphics.getDeltaTime(), 0, driftVelocity.z * Gdx.graphics.getDeltaTime());
 
         //rotation
         box.rotate(Vector3.Y, rotVelocity);

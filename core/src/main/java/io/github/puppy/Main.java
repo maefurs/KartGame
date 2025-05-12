@@ -27,8 +27,8 @@ public class Main extends ApplicationAdapter {
     private Map map;
     private Movement movement;
     float currentCameraAngle = 0f;
-    float previousRotation = 0f;
-    float lerpSpeed = 2f;
+    float prevRotation = 0f;
+    float lerpSpeed = 2f; //linear interpolation speed (distance between 2 points)
 
     @Override
     public void create() {
@@ -74,31 +74,21 @@ public class Main extends ApplicationAdapter {
         modelBatch.end();
     }
 
-    public void updateCameraOld() {
-        float behindDegrees = (movement.getRotation() + 90f) % 360f;
-        float radians = (float)Math.toRadians(behindDegrees);
-        float offsetDistance = 10f;
-        float offsetX = (float)(Math.sin(radians) * offsetDistance);
-        float offsetZ = (float)(Math.cos(radians) * offsetDistance);
-        float cameraHeight = 5f;
-        camera.position.set(
-            box.getXPosition() - offsetX,
-            cameraHeight,
-            box.getZPosition() - offsetZ
-        );
-        camera.lookAt(box.getXPosition(), box.getYPosition() + 1f, box.getZPosition());
-        camera.up.set(Vector3.Y);
-    }
-
     public void updateCamera() {
-        float carRotation = movement.getRotation(); // 0–360
+        boolean blend = true; //blend = true will keep rotating towards targetAngle, but turn fast when car is straight.. i had to learn how to use linear interpolation for this shit grrrr
+        float carRotation = movement.getRotation();
         float targetAngle = (carRotation + 90f) % 360f;
-
-        boolean isTurning = Math.abs(carRotation - previousRotation) > 0.5f;
-        if (!isTurning) {
+        boolean isTurning = Math.abs(carRotation - prevRotation) > 0.5f;
+        if (blend) {
             float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
-            currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * lerpSpeed;
-        } //rotate only when the car isnt B)
+            float blendAmount = isTurning ? 0.5f : 2.0f; // aforementioned slow during turns but fast when straight
+            currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * blendAmount;
+        } else {
+            if (!isTurning) {
+                float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
+                currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * lerpSpeed;
+            } //shitty "follow the car at all times" code, keeping ts just in case
+        }
 
         float radians = (float)Math.toRadians(currentCameraAngle);
 
@@ -107,17 +97,13 @@ public class Main extends ApplicationAdapter {
         float offsetZ = (float)(Math.cos(radians) * offsetDistance);
         float cameraHeight = 5f;
 
-        camera.position.set(
-            box.getXPosition() - offsetX,
-            cameraHeight,
-            box.getZPosition() - offsetZ
-        );
+        camera.position.set(box.getXPosition() - offsetX, cameraHeight, box.getZPosition() - offsetZ);
 
         camera.lookAt(box.getXPosition(), box.getYPosition() + 1f, box.getZPosition());
         camera.up.set(Vector3.Y);
         camera.update();
 
-        previousRotation = carRotation; //store that shi every frame
+        prevRotation = carRotation; //store that shi every frame
     }
 
 
