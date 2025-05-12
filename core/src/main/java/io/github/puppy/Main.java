@@ -24,6 +24,7 @@ public class Main extends ApplicationAdapter {
     private Environment environment;
     private CameraInputController camController;
     private Box box;
+    private Map map;
     private Movement movement;
 
     @Override
@@ -35,8 +36,10 @@ public class Main extends ApplicationAdapter {
         camera.near = 0.1f;
         camera.far = 300.0f;
 
+
         modelBatch = new ModelBatch();
 
+        map = new Map();
         box = new Box();
         movement = new Movement();
 
@@ -62,12 +65,14 @@ public class Main extends ApplicationAdapter {
 
         modelBatch.begin(camera);
         modelBatch.render(box.getInstance(), environment);
+        modelBatch.render(map.getInstance(), environment);
         modelBatch.end();
     }
 
     @Override
     public void dispose() {
         modelBatch.dispose();
+        map.dispose();
         box.dispose();
     }
 

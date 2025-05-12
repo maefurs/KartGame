@@ -68,7 +68,7 @@ public class Movement {
             rotation = 0;
         }
         if (isDrifting) {
-            rotAccel = 0.1f;
+            rotAccel = 2.0f;
         } else {
             rotAccel = 6.0f;
         }
