@@ -1,0 +1,5 @@
+1) make turning dampened by time / gradual rotation with a speed
+2) possibly change rotation point to front of box so that it is more realistic
+3) when drifting is true, make the car slide more.
+4) exiting a drift gives a temporary speed boost
+5) implement a floor / course

@@ -51,7 +51,7 @@ public class Movement {
             rotation = 0;
         }
 
-        //acceleration test
+        //acceleration, forwards and backwards
         box.translate(moveVelocity,0,0);
         if (!fwdAccelerating && !revAccelerating) {
             if (moveVelocity > 0) {
