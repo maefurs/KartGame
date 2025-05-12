@@ -28,7 +28,7 @@ public class Main extends ApplicationAdapter {
     private Movement movement;
     float currentCameraAngle = 0f;
     float prevRotation = 0f;
-    float lerpSpeed = 2f; //linear interpolation speed (distance between 2 points)
+    float lerpSpeed = 20; //linear interpolation speed (distance between 2 points)
 
     @Override
     public void create() {
@@ -104,6 +104,7 @@ public class Main extends ApplicationAdapter {
         camera.update();
 
         prevRotation = carRotation; //store that shi every frame
+
     }
 
 

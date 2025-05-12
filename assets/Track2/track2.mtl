@@ -41,16 +41,6 @@ d 1.000000
 illum 1
 map_Kd m_check.png
 
-newmtl a_kusa
-Ns 250.000000
-Ka 1.000000 1.000000 1.000000
-Ks 0.000000 0.000000 0.000000
-Ke 0.000000 0.000000 0.000000
-Ni 1.500000
-d 1.000000
-illum 1
-map_Kd m_grass.png
-
 newmtl a_line
 Ns 250.000000
 Ka 1.000000 1.000000 1.000000
@@ -90,16 +80,6 @@ Ni 1.500000
 d 1.000000
 illum 1
 map_Kd m_suna.png
-
-newmtl b_tree2
-Ns 250.000000
-Ka 1.000000 1.000000 1.000000
-Ks 0.000000 0.000000 0.000000
-Ke 0.000000 0.000000 0.000000
-Ni 1.500000
-d 1.000000
-illum 1
-map_Kd m_tree2.png
 
 newmtl shadow.001
 Ns 250.000000

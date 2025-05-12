@@ -13,7 +13,7 @@ public class Movement {
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.4f;
-    private static float maxDriveVel = 1.0f;
+    private static float maxDriveVel = 1.25f;
     private static float rotSpeed = 8.0f; //speed rotation decelerates
     private float rotAccel = 6.0f; //testing again
     private float rotVelocity = 0.0f; //testing again
@@ -51,7 +51,7 @@ public class Movement {
             isRotating = true;
             rotLeft = false;
             rotRight = true;
-            if (rotVelocity < 3.0f) {
+            if (rotVelocity < 2.5f) {
                 rotVelocity += Gdx.graphics.getDeltaTime() * rotSpeed;
             }
         }
@@ -59,7 +59,7 @@ public class Movement {
             isRotating = true;
             rotRight = false;
             rotLeft = true;
-            if (rotVelocity > -3.0f) {
+            if (rotVelocity > -2.5f) {
                 rotVelocity -= Gdx.graphics.getDeltaTime() * rotSpeed;
             }
         }
@@ -68,8 +68,11 @@ public class Movement {
             isRotating = false;
         }
 
-        if (rotation > 360 || rotation < -360) {
+        if (rotation > 360) {
             rotation = 0;
+        }
+        if (rotation < 0) {
+            rotation = 360;
         }
 
         if (isDrifting) {

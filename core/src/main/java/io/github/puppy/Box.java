@@ -15,15 +15,13 @@ public class Box {
 
     public Box() {
         ModelBuilder modelBuilder = new ModelBuilder();
-        box = modelBuilder.createBox(4f, 2f, 2f,
+        box = modelBuilder.createBox(4f, 1f, 2f,
 
-            new Material(ColorAttribute.createDiffuse(Color.PINK)),
+            new Material(ColorAttribute.createDiffuse(Color.BLACK)),
 
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 
         );
-
-
         boxInstance = new ModelInstance(box,0,0,0);   //boxInstance = new ModelInstance(box,0,0,0);
     }
 

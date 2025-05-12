@@ -22,7 +22,7 @@ public class Map {
 
         ModelLoader loader = new ObjLoader();
         map = loader.loadModel(Gdx.files.internal("Track2/track2.obj"));
-        mapInstance = new ModelInstance(map);
+        mapInstance = new ModelInstance(map, 0, -0.5f, 0);
     }
 
     public ModelInstance getInstance() {
