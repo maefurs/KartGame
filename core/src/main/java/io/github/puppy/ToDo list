@@ -3,3 +3,5 @@
 3) when drifting is true, make the car slide more.
 4) exiting a drift gives a temporary speed boost
 5) implement a floor / course
+
+if drifting, apply velocity to the side. velocity / (360/rotation)
