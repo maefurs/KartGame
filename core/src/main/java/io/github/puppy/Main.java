@@ -36,7 +36,6 @@ public class Main extends ApplicationAdapter {
         camera.near = 0.1f;
         camera.far = 300.0f;
 
-
         modelBatch = new ModelBatch();
 
         map = new Map();
@@ -49,6 +48,7 @@ public class Main extends ApplicationAdapter {
 
         camController = new CameraInputController(camera);
         Gdx.input.setInputProcessor(camController);
+
     }
 
     @Override
@@ -58,15 +58,33 @@ public class Main extends ApplicationAdapter {
         movement.move(box);
 
         Gdx.gl.glViewport(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        Gdx.gl.glClearColor(1, 1, 1, 1);
+        Gdx.gl.glClearColor(0.1f, 0.1f, 0.1f, 1);
         Gdx.gl.glClear(Gdx.gl20.GL_COLOR_BUFFER_BIT | Gdx.gl20.GL_DEPTH_BUFFER_BIT);
 
-        camera.update();
+        camera.position.set(box.getXPosition() - 10f, 5, box.getZPosition());
+        updateCamera();
 
+        camera.update();
         modelBatch.begin(camera);
         modelBatch.render(box.getInstance(), environment);
         modelBatch.render(map.getInstance(), environment);
         modelBatch.end();
+    }
+
+    public void updateCamera() {
+        float behindDegrees = (movement.getRotation() + 90f) % 360f;
+        float radians = (float)Math.toRadians(behindDegrees);
+        float offsetDistance = 10f;
+        float offsetX = (float)(Math.sin(radians) * offsetDistance);
+        float offsetZ = (float)(Math.cos(radians) * offsetDistance);
+        float cameraHeight = 5f;
+        camera.position.set(
+            box.getXPosition() - offsetX,
+            cameraHeight,
+            box.getZPosition() - offsetZ
+        );
+        camera.lookAt(box.getXPosition(), box.getYPosition() + 1f, box.getZPosition());
+        camera.up.set(Vector3.Y);
     }
 
     @Override

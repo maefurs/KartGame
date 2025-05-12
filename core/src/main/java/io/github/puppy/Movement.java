@@ -13,6 +13,7 @@ public class Movement {
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.5f;
+    private static float maxDriveVel = 1.0f;
     private static float rotSpeed = 6.0f;
     private float rotAccel = 6.0f; //testing again
     private float rotVelocity = 0.0f; //testing again
@@ -29,7 +30,7 @@ public class Movement {
     public void move(Box box) {
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
             fwdAccelerating = true;
-            if (moveVelocity < 0.3f) {
+            if (moveVelocity < maxDriveVel) {
                 moveVelocity += Gdx.graphics.getDeltaTime() * fwdAccel;
             }
         } else {
@@ -37,7 +38,7 @@ public class Movement {
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
             revAccelerating = true;
-            if (moveVelocity > -0.3f) {
+            if (moveVelocity > -maxDriveVel) {
                 moveVelocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
             }
         } else {

@@ -1,17 +1,16 @@
 package io.github.puppy;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.ModelLoader;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g3d.*;
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.VertexAttributes;
-import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.Material;
+import com.badlogic.gdx.graphics.g3d.Model;
+import com.badlogic.gdx.graphics.g3d.ModelInstance;
+import com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute;
 import com.badlogic.gdx.graphics.g3d.loader.G3dModelLoader;
 import com.badlogic.gdx.graphics.g3d.loader.ObjLoader;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
-import com.badlogic.gdx.math.Quaternion;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.JsonReader;
 
 public class Map {
@@ -19,9 +18,10 @@ public class Map {
     private ModelInstance mapInstance;
 
     public Map() {
+        ModelBuilder modelBuilder = new ModelBuilder();
+
         ModelLoader loader = new ObjLoader();
-        //map = loader.loadModel(Gdx.files.internal("assets/course.g3db"));
-        map = new G3dModelLoader(new JsonReader()).loadModel(Gdx.files.internal("assets/course.g3dj"));
+        map = loader.loadModel(Gdx.files.internal("Track2/track2.obj"));
         mapInstance = new ModelInstance(map);
     }
 
@@ -32,5 +32,4 @@ public class Map {
     public void dispose() {
         map.dispose();
     }
-
 }
