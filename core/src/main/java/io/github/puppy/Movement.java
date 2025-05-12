@@ -14,7 +14,8 @@ public class Movement {
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.5f;
-    private float Velocity = 0.0f;
+    private static float rotSpeed = 3.0f;
+    private float moveVelocity = 0.0f;
     private boolean fwdAccelerating = false;
     private boolean revAccelerating = false;
 
@@ -23,27 +24,27 @@ public class Movement {
     public void move(Box box) {
         if (Gdx.input.isKeyPressed(Input.Keys.W)) {
             fwdAccelerating = true;
-            if (Velocity < 0.3f) {
-                Velocity += Gdx.graphics.getDeltaTime() * fwdAccel;
+            if (moveVelocity < 0.3f) {
+                moveVelocity += Gdx.graphics.getDeltaTime() * fwdAccel;
             }
         } else {
             fwdAccelerating = false;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
             revAccelerating = true;
-            if (Velocity > -0.3f) {
-                Velocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
+            if (moveVelocity > -0.3f) {
+                moveVelocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
             }
         } else {
             revAccelerating = false;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            box.rotate(Vector3.Y, 2);
-            rotation -= 2;
+            box.rotate(Vector3.Y, rotSpeed);
+            rotation -= rotSpeed;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            box.rotate(Vector3.Y, -2);
-            rotation += 2;
+            box.rotate(Vector3.Y, -rotSpeed);
+            rotation += rotSpeed;
         }
 
         if (rotation > 360 || rotation < -360) {
@@ -51,18 +52,18 @@ public class Movement {
         }
 
         //acceleration test
-        box.translate(Velocity,0,0);
+        box.translate(moveVelocity,0,0);
         if (!fwdAccelerating && !revAccelerating) {
-            if (Velocity > 0) {
-                Velocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
-                if (Velocity - Gdx.graphics.getDeltaTime() * fwdAccel < 0) {
-                    Velocity = 0;
+            if (moveVelocity > 0) {
+                moveVelocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
+                if (moveVelocity - Gdx.graphics.getDeltaTime() * fwdAccel < 0) {
+                    moveVelocity = 0;
                 }
             }
-            if (Velocity < 0) {
-                Velocity += Gdx.graphics.getDeltaTime() * fwdAccel;
-                if (Velocity + Gdx.graphics.getDeltaTime() * fwdAccel > 0) {
-                    Velocity = 0;
+            if (moveVelocity < 0) {
+                moveVelocity += Gdx.graphics.getDeltaTime() * fwdAccel;
+                if (moveVelocity + Gdx.graphics.getDeltaTime() * fwdAccel > 0) {
+                    moveVelocity = 0;
                 }
             }
         }
@@ -110,7 +111,7 @@ public class Movement {
         return jumpVelocity;
     }
 
-    public float getVelocity() {
-        return Velocity;
+    public float getMoveVelocity() {
+        return moveVelocity;
     }
 }
