@@ -5,3 +5,4 @@
 5) implement a floor / course
 
 if drifting, apply velocity to the side. velocity / (360/rotation)
+https://libgdx.com/wiki/graphics/3d/importing-blender-models-in-libgdx
