@@ -6,20 +6,23 @@ import com.badlogic.gdx.math.Vector3;
 
 public class Movement {
     private float jumpVelocity = 0f;
+    private float jumpHeight = 2.5f;
     private boolean isJumping = false;
     private static float groundHeight = 0f;
     private static float gravity = -9.8f;
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.5f;
-    private static float rotSpeed = 3.0f;
-    private static float rotAccel = 3.0f; //testing again
+    private static float rotSpeed = 6.0f;
+    private float rotAccel = 6.0f; //testing again
     private float rotVelocity = 0.0f; //testing again
     private float moveVelocity = 0.0f;
     private boolean fwdAccelerating = false;
     private boolean revAccelerating = false;
     private boolean isRotating = false; // testing again
     private boolean isDrifting = false;
+    private boolean rotLeft = false;
+    private boolean rotRight = false;
 
 
 
@@ -41,16 +44,51 @@ public class Movement {
             revAccelerating = false;
         }
         if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            box.rotate(Vector3.Y, rotSpeed);
-            rotation -= rotSpeed;
+            isRotating = true;
+            rotLeft = false;
+            rotRight = true;
+            if (rotVelocity < 3.0f) {
+                rotVelocity += Gdx.graphics.getDeltaTime() * rotSpeed;
+            }
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            box.rotate(Vector3.Y, -rotSpeed);
-            rotation += rotSpeed;
+            isRotating = true;
+            rotRight = false;
+            rotLeft = true;
+            if (rotVelocity > -3.0f) {
+                rotVelocity -= Gdx.graphics.getDeltaTime() * rotSpeed;
+            }
+        }
+
+        if (!Gdx.input.isKeyPressed(Input.Keys.A) && !Gdx.input.isKeyPressed(Input.Keys.D)) {
+            isRotating = false;
         }
 
         if (rotation > 360 || rotation < -360) {
             rotation = 0;
+        }
+        if (isDrifting) {
+            rotAccel = 0.1f;
+        } else {
+            rotAccel = 6.0f;
+        }
+
+        //rotation
+        box.rotate(Vector3.Y, rotVelocity);
+        rotation += rotVelocity;
+        if (!isRotating) {
+            if (rotRight) {
+                rotVelocity -= Gdx.graphics.getDeltaTime() * (2*rotAccel);
+                if (rotVelocity - Gdx.graphics.getDeltaTime() * (2*rotAccel) < 0) {
+                    rotVelocity = 0;
+                }
+            }
+            if (rotLeft) {
+                rotVelocity += Gdx.graphics.getDeltaTime() * (2*rotAccel);
+                if (rotVelocity + Gdx.graphics.getDeltaTime() * (2*rotAccel) > 0) {
+                    rotVelocity = 0;
+                }
+            }
         }
 
         //acceleration, forwards and backwards
@@ -83,7 +121,7 @@ public class Movement {
         // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) && !isJumping) {
             isJumping = true;
-            jumpVelocity = 5f;
+            jumpVelocity = jumpHeight;
         }
 
         if (isJumping && box.getYPosition() >= groundHeight) {
