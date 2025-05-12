@@ -14,7 +14,7 @@ public class Box {
 
     public Box() {
         ModelBuilder modelBuilder = new ModelBuilder();
-        box = modelBuilder.createBox(2f, 2f, 2f,
+        box = modelBuilder.createBox(4f, 2f, 2f,
 
             new Material(ColorAttribute.createDiffuse(Color.PINK)),
 
@@ -42,8 +42,19 @@ public class Box {
         boxInstance.transform.rotate(axis, degrees);
     }
 
-    public Vector3 getPosition() {
+    public float getXPosition() {
         Vector3 position = boxInstance.transform.getTranslation(Vector3.X);
-        return position;
+        float XPosition = position.x;
+        return XPosition;
+    }
+    public float getYPosition() {
+        Vector3 position = boxInstance.transform.getTranslation(Vector3.X);
+        float YPosition = position.y;
+        return YPosition;
+    }
+    public float getZPosition() {
+        Vector3 position = boxInstance.transform.getTranslation(Vector3.X);
+        float ZPosition = position.z;
+        return ZPosition;
     }
 }

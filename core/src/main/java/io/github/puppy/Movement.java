@@ -5,7 +5,6 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Vector3;
 
 public class Movement {
-    private float XVal = 0, YVal = 0, ZVal = 0;
     private float jumpVelocity = 0f;
     private boolean isJumping = false;
     private static float moveSpeed = 6f / 60f;
@@ -18,6 +17,7 @@ public class Movement {
     private float moveVelocity = 0.0f;
     private boolean fwdAccelerating = false;
     private boolean revAccelerating = false;
+    private boolean isDrifting = false;
 
 
 
@@ -68,40 +68,34 @@ public class Movement {
             }
         }
 
-        // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
+        // below is the drifting logic, if it has just jumped and space is still held it will drift.
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && !isJumping) {
+            if (box.getYPosition() != 0) {
+                isDrifting = false;
+            } else {
+                isDrifting = true;
+            }
+        } else {
+            isDrifting = false;
+        }
+        // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) && !isJumping) {
             isJumping = true;
             jumpVelocity = 5f;
         }
 
-        if (isJumping && YVal >= groundHeight) {
+        if (isJumping && box.getYPosition() >= groundHeight) {
             jumpVelocity += Gdx.graphics.getDeltaTime()*gravity;
-            box.translate(0, jumpVelocity*Gdx.graphics.getDeltaTime(), 0);
-            YVal += jumpVelocity*Gdx.graphics.getDeltaTime(); //i have barely any idea how the fuck i got to this point but it works :-)
+            box.translate(0, jumpVelocity*Gdx.graphics.getDeltaTime(), 0); //i have barely any idea how the fuck i got to this point but it works :-)
         }
-        if (YVal + jumpVelocity >= groundHeight) {
-            YVal += jumpVelocity*Gdx.graphics.getDeltaTime();
+        if (box.getYPosition() + jumpVelocity >= groundHeight) {
             box.translate(0, jumpVelocity*Gdx.graphics.getDeltaTime(), 0);
-        } else if (YVal <= groundHeight) {
+        } else if (box.getYPosition() <= groundHeight) {
             isJumping = false;
-            box.translate(0, YVal*-1, 0);
-            YVal = 0;
+            box.translate(0, box.getYPosition()*-1, 0);
         }
     }
 
-
-
-    public float getX() {
-        return XVal;
-    }
-
-    public float getY() {
-        return YVal;
-    }
-
-    public float getZ() {
-        return ZVal;
-    }
 
     public float getRotation() {
         return rotation;
@@ -113,5 +107,13 @@ public class Movement {
 
     public float getMoveVelocity() {
         return moveVelocity;
+    }
+
+    public boolean getIsJumping() {
+        return isJumping;
+    }
+
+    public boolean getIsDrifting() {
+        return isDrifting;
     }
 }

@@ -50,7 +50,7 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
-        Gdx.graphics.setTitle("Rotation: " + movement.getRotation() + " YSpeed: " + movement.getJumpVelocity() + " Vel: " + movement.getMoveVelocity() + " XYZ: " + box.getPosition());
+        Gdx.graphics.setTitle("[Jump: " + movement.getIsJumping() + "] [Drift: " + movement.getIsDrifting() + "] [Rotation: " + movement.getRotation() + "] [YSpeed: " + movement.getJumpVelocity() + "] [Vel: " + movement.getMoveVelocity() + "] XYZ: (" + box.getXPosition() + ", " + box.getYPosition() + ", " + box.getZPosition() + ")");
 
         movement.move(box);
 
