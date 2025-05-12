@@ -17,7 +17,7 @@ public class Box {
         ModelBuilder modelBuilder = new ModelBuilder();
         box = modelBuilder.createBox(4f, 1f, 2f,
 
-            new Material(ColorAttribute.createDiffuse(Color.BLACK)),
+            new Material(ColorAttribute.createDiffuse(Color.DARK_GRAY)),
 
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 

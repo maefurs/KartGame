@@ -13,7 +13,7 @@ public class Movement {
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.4f;
-    private static float maxDriveVel = 1.25f;
+    private static float maxDriveVel = 1f;
     private static float rotSpeed = 8.0f; //speed rotation decelerates
     private float rotAccel = 6.0f; //testing again
     private float rotVelocity = 0.0f; //testing again
