@@ -26,6 +26,9 @@ public class Main extends ApplicationAdapter {
     private Box box;
     private Map map;
     private Movement movement;
+    float currentCameraAngle = 0f;
+    float previousRotation = 0f;
+    float lerpSpeed = 2f;
 
     @Override
     public void create() {
@@ -71,7 +74,7 @@ public class Main extends ApplicationAdapter {
         modelBatch.end();
     }
 
-    public void updateCamera() {
+    public void updateCameraOld() {
         float behindDegrees = (movement.getRotation() + 90f) % 360f;
         float radians = (float)Math.toRadians(behindDegrees);
         float offsetDistance = 10f;
@@ -86,6 +89,37 @@ public class Main extends ApplicationAdapter {
         camera.lookAt(box.getXPosition(), box.getYPosition() + 1f, box.getZPosition());
         camera.up.set(Vector3.Y);
     }
+
+    public void updateCamera() {
+        float carRotation = movement.getRotation(); // 0–360
+        float targetAngle = (carRotation + 90f) % 360f;
+
+        boolean isTurning = Math.abs(carRotation - previousRotation) > 0.5f;
+        if (!isTurning) {
+            float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
+            currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * lerpSpeed;
+        } //rotate only when the car isnt B)
+
+        float radians = (float)Math.toRadians(currentCameraAngle);
+
+        float offsetDistance = 10f;
+        float offsetX = (float)(Math.sin(radians) * offsetDistance);
+        float offsetZ = (float)(Math.cos(radians) * offsetDistance);
+        float cameraHeight = 5f;
+
+        camera.position.set(
+            box.getXPosition() - offsetX,
+            cameraHeight,
+            box.getZPosition() - offsetZ
+        );
+
+        camera.lookAt(box.getXPosition(), box.getYPosition() + 1f, box.getZPosition());
+        camera.up.set(Vector3.Y);
+        camera.update();
+
+        previousRotation = carRotation; //store that shi every frame
+    }
+
 
     @Override
     public void dispose() {
