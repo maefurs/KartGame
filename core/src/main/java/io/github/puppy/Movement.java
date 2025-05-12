@@ -7,16 +7,18 @@ import com.badlogic.gdx.math.Vector3;
 public class Movement {
     private float jumpVelocity = 0f;
     private boolean isJumping = false;
-    private static float moveSpeed = 6f / 60f;
     private static float groundHeight = 0f;
     private static float gravity = -9.8f;
     private float rotation = 0.0f;
 
     private static float fwdAccel = 0.5f;
     private static float rotSpeed = 3.0f;
+    private static float rotAccel = 3.0f; //testing again
+    private float rotVelocity = 0.0f; //testing again
     private float moveVelocity = 0.0f;
     private boolean fwdAccelerating = false;
     private boolean revAccelerating = false;
+    private boolean isRotating = false; // testing again
     private boolean isDrifting = false;
 
 
