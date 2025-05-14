@@ -25,6 +25,9 @@ public class Main extends ApplicationAdapter {
     private CameraInputController camController;
     private Box box;
     private Map map;
+
+    Wall[] walls;
+
     private Movement movement;
     float currentCameraAngle = 0f;
     float prevRotation = 0f;
@@ -43,6 +46,12 @@ public class Main extends ApplicationAdapter {
 
         map = new Map();
         box = new Box();
+        walls = new Wall[12];
+        for (int i = 0; i < walls.length; i++) {
+            walls[i] = new Wall();
+            walls[i].translate(i*5,0,i*5);
+        }
+
         movement = new Movement();
 
         environment = new Environment();
@@ -70,7 +79,12 @@ public class Main extends ApplicationAdapter {
         camera.update();
         modelBatch.begin(camera);
         modelBatch.render(box.getInstance(), environment);
-        modelBatch.render(map.getInstance(), environment);
+        //modelBatch.render(map.getInstance(), environment);
+
+        for (int i = 0; i < walls.length; i++) {
+            modelBatch.render(walls[i].getInstance(), environment);
+        }
+
         modelBatch.end();
     }
 
@@ -113,6 +127,9 @@ public class Main extends ApplicationAdapter {
         modelBatch.dispose();
         map.dispose();
         box.dispose();
+        for (int i = 0; i < walls.length; i++) {
+            walls[i].dispose();
+        }
     }
 
     @Override
