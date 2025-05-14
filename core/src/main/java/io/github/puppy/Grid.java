@@ -3,13 +3,13 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public class Grid {
-    private int[] XVal, YVal;
+    private int[] XVal, ZVal;
     public Grid() {
-        XVal = new int[32];
-        YVal = new int[32];
+        XVal = new int[64];
+        ZVal = new int[64];
         for (int i=0; i< XVal.length; i++) {
-            XVal[i] = 32*i;
-            YVal[i] = 32*i;
+            XVal[i] = 2*i;
+            ZVal[i] = 2*i;
         }
     }
 
@@ -21,20 +21,20 @@ public class Grid {
         this.XVal = XVal;
     }
 
-    public int getYVal(int x) {
-        return YVal[x];
+    public int getZVal(int x) {
+        return ZVal[x];
     }
 
-    public void setYVal(int[] YVal) {
-        this.YVal = YVal;
+    public void setZVal(int[] ZVal) {
+        this.ZVal = ZVal;
     }
 
     public int getXArrLength() {
         return XVal.length;
     }
 
-    public int getYArrLength() {
-        return YVal.length;
+    public int getZArrLength() {
+        return ZVal.length;
     }
 }
 

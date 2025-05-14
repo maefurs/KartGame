@@ -27,6 +27,7 @@ public class Main extends ApplicationAdapter {
     private Map map;
 
     Wall[] walls;
+    Grid grid;
 
     private Movement movement;
     float currentCameraAngle = 0f;
@@ -46,10 +47,17 @@ public class Main extends ApplicationAdapter {
 
         map = new Map();
         box = new Box();
-        walls = new Wall[12];
+        grid = new Grid();
+        walls = new Wall[64];
         for (int i = 0; i < walls.length; i++) {
             walls[i] = new Wall();
-            walls[i].translate(i*5,0,i*5);
+            walls[i].setXVal(i);
+            walls[i].setZVal(0);
+            if (i > 5) {
+                walls[i].setXVal(5);
+                walls[i].setZVal(i-5);
+            }
+            walls[i].translate(grid.getXVal(walls[i].getXVal()), 0,grid.getZVal(walls[i].getZVal()));
         }
 
         movement = new Movement();

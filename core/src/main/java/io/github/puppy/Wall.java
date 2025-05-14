@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.Vector3;
 public class Wall {
     private Model wall;
     private ModelInstance wallInstance;
+    private int XVal, ZVal;
 
     public Wall() {
         ModelBuilder modelBuilder = new ModelBuilder();
@@ -20,7 +21,7 @@ public class Wall {
             VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
 
         );
-        wallInstance = new ModelInstance(wall,0,0,0);   //boxInstance = new ModelInstance(box,0,0,0);
+        wallInstance = new ModelInstance(wall,0,0,-5);   //boxInstance = new ModelInstance(box,0,0,0);
     }
 
     public ModelInstance getInstance() {
@@ -59,5 +60,21 @@ public class Wall {
         Vector3 position = wallInstance.transform.getTranslation(Vector3.X);
         float ZPosition = position.z;
         return ZPosition;
+    }
+
+    public int getXVal() {
+        return XVal;
+    }
+
+    public void setXVal(int XVal) {
+        this.XVal = XVal;
+    }
+
+    public int getZVal() {
+        return ZVal;
+    }
+
+    public void setZVal(int ZVal) {
+        this.ZVal = ZVal;
     }
 }
