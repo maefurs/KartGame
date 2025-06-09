@@ -192,6 +192,7 @@ public class Movement {
             moveVelocity = 0f;
             if (Gdx.input.isKeyPressed(Input.Keys.S)){
                 collideWallForward = false;
+                collideWallBackward = false;
             }
         } else {
             fwdAccel = 0.4f;
@@ -201,6 +202,7 @@ public class Movement {
             moveVelocity = 0f;
             if (Gdx.input.isKeyPressed(Input.Keys.W)){
                 collideWallBackward = false;
+                collideWallForward = false;
             }
         } else {
             revAccel = 0.4f;
