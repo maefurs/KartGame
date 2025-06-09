@@ -30,6 +30,8 @@ public class Main extends ApplicationAdapter {
     float currentCameraAngle = 0f;
     float prevRotation = 0f;
     float lerpSpeed = 20; //linear interpolation speed (distance between 2 points)
+    int numOfWalls = 0;
+    int numOfSpaces = 0;
 
     private int[] filePos = new int[64];
 
@@ -49,7 +51,7 @@ public class Main extends ApplicationAdapter {
         map = new Map();
         box = new Box();
         grid = new Grid();
-        walls = new Wall[32];
+        walls = new Wall[numOfWalls + numOfSpaces];
         for (int i = 0; i < walls.length; i++) {
             walls[i] = new Wall();
             walls[i].setXVal(i);
@@ -114,7 +116,7 @@ public class Main extends ApplicationAdapter {
             if (!isTurning) {
                 float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
                 currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * lerpSpeed;
-            } //shitty "follow the car at all times" code, keeping ts just in case the other camera thingy goes wrong
+            } //"follow the car at all times" code, keeping ts just in case the other camera thingy goes wrong (update 09/06/25: apparently this now isnt "follow the car at all times", it just... makes the rotation faster?
         }
 
         float radians = (float)Math.toRadians(currentCameraAngle);
@@ -150,14 +152,16 @@ public class Main extends ApplicationAdapter {
         try (Scanner scanner = new Scanner(new File(filePath))) {
             int position = 0;
             while (scanner.hasNextLine()) {
-                char space = '0', wall = '1', boost = '2';
+                char space = '0', wall = '1', boost = '2', right = '3', left = '4'; // we currently have a system that spawns in blocks based on if there are 1s or 0s in a file. the number 1 spawns a block (wall) whilst 0 leaves a space. make it so that when R or L is detected in the file, the walls will now increase or decrease the Z value at where it spawns, so we can draw a track by using a plain text file with something like "11111r110001"
                 for (char ch : scanner.nextLine().toCharArray()) {
                     if (ch == space) {
                         //System.out.println("Space in position: " + position);
                         filePos[position] = 0;
+                        numOfSpaces += 1;
                     } else if (ch == wall) {
                         //System.out.println("Wall in position: " + position);
                         filePos[position] = 1;
+                        numOfWalls += 1;
                     }
                     position++;
                     //System.out.println(ch);

@@ -204,7 +204,7 @@ public class Movement {
             }
         } else {
             revAccel = 0.4f;
-        }
+        } // i need to find a way to make it apply l/r forces if hit diag, much like how the drifting works with a sorts "fake weight"... IT WILL PROBABLY WORK IF I ACCOUNT FOR THE CAR HITTING HALFWAY BETWEEN A BLOCK!!
     }
 
     public float getRotation() {
