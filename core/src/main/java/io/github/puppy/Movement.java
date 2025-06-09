@@ -145,7 +145,7 @@ public class Movement {
         } else {
             isDrifting = false;
         }
-        // below this line is used for the jumping physics, it was a pain in the ass to write so remember not to edit it.
+        // below this line is used for the jumping physics, it was a pain in the ass to write (and i do NOT understand how i got here :< ) so remember not to edit it.
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) && !isJumping) {
             isJumping = true;
             jumpVelocity = jumpHeight;
