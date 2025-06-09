@@ -12,16 +12,11 @@ import com.badlogic.gdx.math.Vector3;
 public class Box {
     private Model box;
     private ModelInstance boxInstance;
+    private float width = 4.0f, height = 1.0f, depth = 2.0f;
 
     public Box() {
         ModelBuilder modelBuilder = new ModelBuilder();
-        box = modelBuilder.createBox(4f, 1f, 2f,
-
-            new Material(ColorAttribute.createDiffuse(Color.DARK_GRAY)),
-
-            VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal
-
-        );
+        box = modelBuilder.createBox(width, height, depth, new Material(ColorAttribute.createDiffuse(Color.DARK_GRAY)), VertexAttributes.Usage.Position | VertexAttributes.Usage.Normal);
         boxInstance = new ModelInstance(box,0,0,0);   //boxInstance = new ModelInstance(box,0,0,0);
     }
 
@@ -61,5 +56,17 @@ public class Box {
         Vector3 position = boxInstance.transform.getTranslation(Vector3.X);
         float ZPosition = position.z;
         return ZPosition;
+    }
+
+    public float getWidth() {
+        return width;
+    }
+
+    public float getHeight() {
+        return height;
+    }
+
+    public float getDepth() {
+        return depth;
     }
 }

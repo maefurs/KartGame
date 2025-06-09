@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Vector3;
 
+import java.security.Key;
+
 public class Movement {
     private float jumpVelocity = 0f;
     private float jumpHeight = 2f;
@@ -12,7 +14,7 @@ public class Movement {
     private static float gravity = -9.8f;
     private float rotation = 0.0f;
 
-    private static float fwdAccel = 0.4f;
+    private float fwdAccel = 0.4f, revAccel = 0.4f;
     private static float maxDriveVel = 1.0f;
     private static float rotSpeed = 8.0f; //speed rotation decelerates
     private float rotAccel = 6.0f; //testing again
@@ -27,6 +29,7 @@ public class Movement {
 
     private float maxDriftSpeed = 8f;
     private Vector3 driftVelocity = new Vector3(); // stores drift movement
+    private boolean collideWallForward = false, collideWallBackward = false;
 
 
 
@@ -41,8 +44,8 @@ public class Movement {
         }
         if (Gdx.input.isKeyPressed(Input.Keys.S)) {
             revAccelerating = true;
-            if (moveVelocity > -maxDriveVel) {
-                moveVelocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
+            if (moveVelocity > -(0.5 * maxDriveVel)) {
+                moveVelocity -= Gdx.graphics.getDeltaTime() * revAccel;
             }
         } else {
             revAccelerating = false;
@@ -119,8 +122,8 @@ public class Movement {
         box.translate(moveVelocity,0,0);
         if (!fwdAccelerating && !revAccelerating) {
             if (moveVelocity > 0) {
-                moveVelocity -= Gdx.graphics.getDeltaTime() * fwdAccel;
-                if (moveVelocity - Gdx.graphics.getDeltaTime() * fwdAccel < 0) {
+                moveVelocity -= Gdx.graphics.getDeltaTime() * revAccel;
+                if (moveVelocity - Gdx.graphics.getDeltaTime() * revAccel < 0) {
                     moveVelocity = 0;
                 }
             }
@@ -160,6 +163,49 @@ public class Movement {
         }
     }
 
+
+    //shitty ass wall collision:
+    public void wallCollider(Box box, Wall[] walls) {
+        for (int i = 0; i < walls.length; i++) {
+            if (box.getZPosition() + (box.getWidth() / 2) > walls[i].getZPosition() - 0.5f && box.getZPosition() - (box.getWidth() / 2) < walls[i].getZPosition() + 0.5f) {
+                if (box.getXPosition() - (box.getDepth() / 2) < walls[i].getXPosition() + 0.5f && box.getXPosition() + (box.getDepth() / 2) > walls[i].getXPosition() - 0.5f) {
+                    if (moveVelocity > 0) {
+                        if (!collideWallBackward) {
+                            collideWallForward = true;
+                        }
+                    } else {
+                        if (collideWallForward) {
+                            collideWallBackward = true;
+                        }
+                    }
+                    System.out.println("Player and wall (" + i + ") are intercepting, CF: " + collideWallForward + " CB: " + collideWallBackward);
+                }
+            } else {
+                collideWallBackward = false;
+                collideWallForward = false;
+            }
+        }
+
+        //COLLISION STUFF REMOVE IF IT BREAKS REMOVE IT REMOVE
+        if (collideWallForward) {
+            fwdAccel = -32*moveVelocity; // make it  a high value so the car bvounces off of the wall, im lazy so it means i dont have to do the collisions properly and differently lfor forward/backwards!!!!
+            moveVelocity = 0f;
+            if (Gdx.input.isKeyPressed(Input.Keys.S)){
+                collideWallForward = false;
+            }
+        } else {
+            fwdAccel = 0.4f;
+        }
+        if (collideWallBackward) {
+            revAccel = -32*moveVelocity;
+            moveVelocity = 0f;
+            if (Gdx.input.isKeyPressed(Input.Keys.W)){
+                collideWallBackward = false;
+            }
+        } else {
+            revAccel = 0.4f;
+        }
+    }
 
     public float getRotation() {
         return rotation;

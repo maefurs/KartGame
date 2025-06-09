@@ -1,8 +1,17 @@
-1) make turning dampened by time / gradual rotation with a speed
-2) possibly change rotation point to front of box so that it is more realistic
-3) when drifting is true, make the car slide more.
-4) exiting a drift gives a temporary speed boost
-5) implement a floor / course
+1) make turning dampened by time / gradual rotation with a speed [DONE]
+2) possibly change rotation point to front of box so that it is more realistic [DONE]
+3) when drifting is true, make the car slide more. [DONE]
+4) exiting a drift gives a temporary speed boost [DONE]
+5) implement a floor / course [DONE]
 
-if drifting, apply velocity to the side. velocity / (360/rotation)
+if drifting, apply velocity to the side. velocity / (360/rotation) [DONE]
 https://libgdx.com/wiki/graphics/3d/importing-blender-models-in-libgdx
+
+1) read from text file to determine block position on the map
+2) block collision with car
+3) map builder which converts placed blocks on a grid into text doc with 1 and 0, 1 is block 0 is space
+4) make other racers (cpu) race around track, using machine learning for pathfinding
+
+
+get position of file, starting at 0
+if 0 = 1, place wall in grid position 1

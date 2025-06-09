@@ -4,17 +4,14 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g3d.*;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.CameraInputController;
-import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.utils.ScreenUtils;
 
-import javax.swing.text.AttributeSet;
-
+import java.io.File;
+import java.io.IOException;
 import java.util.*;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
@@ -34,8 +31,12 @@ public class Main extends ApplicationAdapter {
     float prevRotation = 0f;
     float lerpSpeed = 20; //linear interpolation speed (distance between 2 points)
 
+    private int[] filePos = new int[64];
+
     @Override
     public void create() {
+        reader();
+
         camera = new PerspectiveCamera(67, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         camera.position.set(-10f, 10f, 0f);
         camera.lookAt(0f, 0f, 0f);
@@ -53,15 +54,11 @@ public class Main extends ApplicationAdapter {
             walls[i] = new Wall();
             walls[i].setXVal(i);
             walls[i].setZVal(0);
-            if (i > 5) {
-                walls[i].setXVal(5);
-                walls[i].setZVal(i-5);
-                if (i > 10) {
-                    walls[i].setXVal(i-5);
-                    walls[i].setZVal(5);
-                }
+
+            if (filePos[i] == 1) {
+                walls[i].translate(grid.getXVal(walls[i].getXVal()), 0,grid.getZVal(walls[i].getZVal()));
             }
-            walls[i].translate(grid.getXVal(walls[i].getXVal()), 0,grid.getZVal(walls[i].getZVal()));
+            //walls[i].translate(grid.getXVal(walls[i].getXVal()), 0,grid.getZVal(walls[i].getZVal()));
         }
 
         movement = new Movement();
@@ -72,7 +69,6 @@ public class Main extends ApplicationAdapter {
 
         camController = new CameraInputController(camera);
         Gdx.input.setInputProcessor(camController);
-
     }
 
     @Override
@@ -97,6 +93,8 @@ public class Main extends ApplicationAdapter {
             modelBatch.render(walls[i].getInstance(), environment);
         }
 
+        movement.wallCollider(box, walls);
+
         modelBatch.end();
     }
 
@@ -104,6 +102,9 @@ public class Main extends ApplicationAdapter {
         boolean blend = true; //blend = true will keep rotating towards targetAngle, but turn fast when car is straight.. i had to learn how to use linear interpolation for this shit grrrr
         float carRotation = movement.getRotation();
         float targetAngle = (carRotation + 90f) % 360f;
+        if (Gdx.input.isKeyPressed(Input.Keys.S)) { // if ur reversing then the camera will flip allowing
+            targetAngle = (carRotation - 90f) % 360; // you to see the back of the car and therefore
+        } //                                            reversing is easier.
         boolean isTurning = Math.abs(carRotation - prevRotation) > 0.5f;
         if (blend) {
             float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
@@ -113,7 +114,7 @@ public class Main extends ApplicationAdapter {
             if (!isTurning) {
                 float shortestAngle = (((targetAngle - currentCameraAngle + 540f) % 360f) - 180f);
                 currentCameraAngle += shortestAngle * Gdx.graphics.getDeltaTime() * lerpSpeed;
-            } //shitty "follow the car at all times" code, keeping ts just in case
+            } //shitty "follow the car at all times" code, keeping ts just in case the other camera thingy goes wrong
         }
 
         float radians = (float)Math.toRadians(currentCameraAngle);
@@ -143,6 +144,31 @@ public class Main extends ApplicationAdapter {
             walls[i].dispose();
         }
     }
+
+    public void reader() {
+        String filePath = "assets/testing.txt";
+        try (Scanner scanner = new Scanner(new File(filePath))) {
+            int position = 0;
+            while (scanner.hasNextLine()) {
+                char space = '0', wall = '1', boost = '2';
+                for (char ch : scanner.nextLine().toCharArray()) {
+                    if (ch == space) {
+                        //System.out.println("Space in position: " + position);
+                        filePos[position] = 0;
+                    } else if (ch == wall) {
+                        //System.out.println("Wall in position: " + position);
+                        filePos[position] = 1;
+                    }
+                    position++;
+                    //System.out.println(ch);
+                }
+                position = 0;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 
     @Override
     public void resize(int width, int height) {
